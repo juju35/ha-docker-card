@@ -20,7 +20,9 @@ test("mock containers counter matches the generated containers", () => {
   const list = byKey("state").map((s) => s.state);
   const containers = env("containers");
   assert.equal(Number(containers.state), list.length);
-  assert.equal(containers.attributes.running, list.filter((s) => s === "running").length);
-  assert.equal(containers.attributes.stopped, list.filter((s) => s === "exited").length);
-  assert.equal(containers.attributes.unhealthy, byKey("health").filter((s) => s.state === "unhealthy").length);
+  // Dockhand 2.0+: the counts are sensors of their own.
+  assert.equal(Number(env("containers_running").state), list.filter((s) => s === "running").length);
+  assert.equal(Number(env("containers_stopped").state), list.filter((s) => s === "exited").length);
+  assert.equal(Number(env("containers_unhealthy").state), byKey("health").filter((s) => s.state === "unhealthy").length);
+  assert.equal(Number(env("pending_updates").state), byKey(null).filter((s) => s.entity_id.startsWith("update.") && s.state === "on").length);
 });

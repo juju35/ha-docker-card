@@ -22,14 +22,16 @@ device("grp_s", "Docker host – Stacks", "Environment Group", "env");
 
 entity("binary_sensor.host_en_ligne", "env", "online", "on", { name: "Docker host", device_class: "connectivity" });
 entity("sensor.host_utilisation_cpu", "env", "cpu_usage", "12.4", { cpu_count: 12, unit_of_measurement: "%" });
-entity("sensor.host_utilisation_memoire", "env", "memory_usage", "38.2", {
-  memory_used_bytes: 25652436582,
-  memory_total_bytes: 67150643200,
-  unit_of_measurement: "%",
-});
-entity("sensor.host_conteneurs", "env", "containers", "11", {
-  running: 10, stopped: 1, paused: 0, restarting: 0, unhealthy: 1, pending_updates: 1, pending_updates_total: 2,
-});
+// Dockhand integration 2.0+ layout: the host memory and the container counts are sensors of their own (the
+// attributes of older versions are covered by the unit tests).
+entity("sensor.host_utilisation_memoire", "env", "memory_usage", "38.2", { unit_of_measurement: "%" });
+entity("sensor.host_memoire_utilisee", "env", "memory_used", "23.89", { unit_of_measurement: "GiB" });
+entity("sensor.host_memoire_totale", "env", "memory_total", "62.54", { unit_of_measurement: "GiB" });
+entity("sensor.host_conteneurs", "env", "containers", "11");
+entity("sensor.host_conteneurs_en_cours", "env", "containers_running", "10");
+entity("sensor.host_conteneurs_arretes", "env", "containers_stopped", "1");
+entity("sensor.host_conteneurs_defaillants", "env", "containers_unhealthy", "1");
+entity("sensor.host_mises_a_jour_en_attente", "env", "pending_updates", "2");
 entity("sensor.host_stacks", "env", "stacks", "7", { running: 6, partial: 0, stopped: 1 });
 entity("sensor.host_nombre_d_images", "env", "image_count", "13");
 entity("sensor.host_nombre_de_volumes", "env", "volume_count", "6");

@@ -663,7 +663,9 @@ export class DockerBase extends HTMLElement {
     const total = Number.isFinite(cs.total) ? cs.total : null;
     if ((online && online.state !== "on") || (!online && total === null)) return { state: "unknown", cls: "idle" };
     if (cs.unhealthy > 0) return { state: "unhealthy", cls: "crit" };
-    const stopped = total && Number.isFinite(cs.running) ? Math.max(0, total - cs.running) : 0;
+    // Running unknown (its sensor unavailable or disabled): whether some are stopped is unknown, not "all running".
+    if (total && !Number.isFinite(cs.running)) return { state: "unknown", cls: "idle" };
+    const stopped = total ? Math.max(0, total - cs.running) : 0;
     if (stopped > 0) return { state: "stopped", cls: "warn", share: stopped / total };
     return { state: "running", cls: "ok" };
   }
@@ -722,22 +724,25 @@ export class DockerBase extends HTMLElement {
 
   // Dockhand: the total from its Containers sensor; running, unhealthy and pending updates from their own
   // sensors (Dockhand integration 2.0+), else from the Containers sensor's attributes (older versions).
-  // A count whose sensor is unknown or unavailable is unknown (null: a dash, `?` for running), never 0.
+  // A count whose sensor is unknown, unavailable or disabled (absent from the registry) is unknown (null: a
+  // dash, `?` for running), never 0.
   _containerStats(env) {
     if (env.source !== "dockhand") return this._countedContainerStats(env);
     const e = env.entities;
     const s = this._s(e.containers);
     const a = s?.attributes || {};
-    // An unknown or unavailable sensor has no attributes: its counts are unknown, not 0.
-    const known = !!s && s.state !== "unknown" && s.state !== "unavailable";
-    const count = (key, legacy) => (e[key] ? num(this._s(e[key])) : legacy);
+    // The attributes' defaults only apply to an older Dockhand, whose Containers sensor carries them (an unknown
+    // or unavailable sensor has no attributes): on 2.0+, a count without its sensor stays unknown.
+    const legacy = "running" in a;
+    const count = (key, old) => (e[key] ? num(this._s(e[key])) : legacy ? old : null);
     return {
       entity: e.containers,
+      runningEntity: e.containers_running ?? e.containers,
       updatesEntity: e.pending_updates ?? e.containers,
       total: num(s),
       running: count("containers_running", a.running ?? null),
       unhealthy: count("containers_unhealthy", a.unhealthy ?? 0),
-      updates: count("pending_updates", known ? (a.pending_updates_total ?? a.pending_updates ?? 0) : null),
+      updates: count("pending_updates", a.pending_updates_total ?? a.pending_updates ?? 0),
     };
   }
 
@@ -749,6 +754,7 @@ export class DockerBase extends HTMLElement {
     const upd = env.containers.map((ct) => this._s(ct.entities._update)).filter(Boolean);
     return {
       entity: env.entities.containers,
+      runningEntity: env.entities.containers,
       updatesEntity: env.entities.containers,
       total: num(this._s(env.entities.containers)),
       running: num(this._s(env.entities._running)),

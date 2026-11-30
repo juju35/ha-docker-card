@@ -194,7 +194,7 @@ export class DockerCard extends DockerBase {
       )}
       ${this._gauge(memId, memLabel, ICONS.ram, mem, mem === null ? "—" : `${Math.round(mem)}%`, this._level("ram", mem), hist?.[memId])}
       ${this._gauge(
-        cs.entity,
+        cs.runningEntity,
         `${this._t("containers")}<small>${this._t("running")}</small>`,
         ICONS.container,
         runPct,

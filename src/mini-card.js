@@ -133,7 +133,7 @@ export class DockerMiniCard extends DockerCard {
       this._metric(cpuId, ICONS.cpu, this._t("cpu"), cpu, cpu === null ? "—" : `${Math.round(cpu)}%`, perCore ? "ok" : this._level("cpu", cpu), hist?.[cpuId]),
       this._metric(memId, ICONS.ram, this._t("memory"), mem, mem === null ? "—" : `${Math.round(mem)}%`, this._level("ram", mem), hist?.[memId]),
       this._metric(
-        cs.entity,
+        cs.runningEntity,
         ICONS.container,
         this._t("containers"),
         runPct,

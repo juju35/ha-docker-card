@@ -382,7 +382,11 @@ test("an unavailable containers sensor shows its pending updates as a dash, not 
     assert.doesNotMatch(html, />0 ?(<\/span>)? ?updates/i, Cls.name);
     assert.doesNotMatch(html, /class="v">0</, Cls.name);
   }
-  assert.equal(make(DockerCard, { ...baseStates(), "sensor.containers": { entity_id: "sensor.containers", state: "3", attributes: {} } })._containerStats(env).updates, 0);
+  // Older Dockhand (counts as attributes): pending updates default to 0; without them nor their 2.0+ sensor
+  // (disabled), unknown.
+  const counts = (attributes) => make(DockerCard, { ...baseStates(), "sensor.containers": { entity_id: "sensor.containers", state: "3", attributes } })._containerStats(env).updates;
+  assert.equal(counts({ running: 3 }), 0);
+  assert.equal(counts({}), null);
 });
 
 test("a stack whose container count is unavailable leaves it out of its detail line", () => {
@@ -520,7 +524,13 @@ test("header icon: the Docker icon in the status color, a link to Dockhand", () 
   const icon = (state, config = {}) => {
     const el = new DockerCard();
     el._config = { language: "en", ...config };
-    el._hass = { states: { ...baseStates(), "binary_sensor.online": { entity_id: "binary_sensor.online", state, attributes: {} } }, entities: ents, devices, language: "en" };
+    const containers = { entity_id: "sensor.containers", state: "3", attributes: { running: 3 } };
+    el._hass = {
+      states: { ...baseStates(), "sensor.containers": containers, "binary_sensor.online": { entity_id: "binary_sensor.online", state, attributes: {} } },
+      entities: ents,
+      devices,
+      language: "en",
+    };
     return el._render().match(/<a class="logo-link logo (\w+)" href="([^"]*)"[^>]*><svg class="icon /)?.slice(1).join(" ");
   };
   assert.equal(icon("on", { url: "http://dockhand.local" }), "ok http://dockhand.local");

@@ -283,6 +283,8 @@ Containers list:
 
 For Dockhand, the cards read the Home Assistant entity and device registries instead of entity ids: every entity of the Dockhand integration is matched by its `translation_key` (`cpu_usage`, `containers`, `status`, `restart`…) and by the device it belongs to (`Environment`, `Container`, `*Stack`). Entity ids can therefore be in any language or renamed without breaking the cards.
 
+With the Dockhand integration 2.0 or later, the running / unhealthy containers, pending updates and memory used / total come from their own sensors (`containers_running`, `containers_unhealthy`, `pending_updates`, `memory_used`, `memory_total`), the total from **Containers**; with earlier versions, from the attributes of the **Containers** and **Memory usage** sensors.
+
 Some sensors of the integration are disabled by default (Docker version, host platform…). Enable them in Home Assistant to show them in the header.
 
 The start / stop button uses the stack or container switch, and the restart button presses the integration's **Restart** button. The image update button of a container calls `update.install` on its update entity; it is shown when the entity has an update available and can install it, and is disabled while the update is in progress. Stopping, restarting and updating ask for confirmation.

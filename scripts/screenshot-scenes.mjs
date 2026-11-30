@@ -56,14 +56,16 @@ const lightGifs = [
         at: 0.5,
         states: {
           "sensor.host_utilisation_cpu": { state: "67.3" },
-          "sensor.host_utilisation_memoire": { state: "82.6", attributes: { memory_used_bytes: 55466431283 } },
+          "sensor.host_utilisation_memoire": { state: "82.6" },
+          "sensor.host_memoire_utilisee": { state: "51.66" },
         },
       },
       {
         at: 2.2,
         states: {
           "sensor.host_utilisation_cpu": { state: "12.4" },
-          "sensor.host_utilisation_memoire": { state: "38.2", attributes: { memory_used_bytes: 25652436582 } },
+          "sensor.host_utilisation_memoire": { state: "38.2" },
+          "sensor.host_memoire_utilisee": { state: "23.89" },
         },
       },
     ],
@@ -90,9 +92,9 @@ const lightGifs = [
     config: { show_system: false, show_counts: false, show_stacks: false },
     seconds: 6,
     events: [
-      { at: 0, states: { "sensor.host_conteneurs": { attributes: { running: 11, stopped: 0, unhealthy: 0 } } } },
-      { at: 2, states: { "sensor.host_conteneurs": { attributes: { running: 9, stopped: 2, unhealthy: 0 } } } },
-      { at: 4, states: { "sensor.host_conteneurs": { attributes: { running: 11, stopped: 0, unhealthy: 1 } } } },
+      { at: 0, states: { "sensor.host_conteneurs_en_cours": { state: "11" }, "sensor.host_conteneurs_arretes": { state: "0" }, "sensor.host_conteneurs_defaillants": { state: "0" } } },
+      { at: 2, states: { "sensor.host_conteneurs_en_cours": { state: "9" }, "sensor.host_conteneurs_arretes": { state: "2" }, "sensor.host_conteneurs_defaillants": { state: "0" } } },
+      { at: 4, states: { "sensor.host_conteneurs_en_cours": { state: "11" }, "sensor.host_conteneurs_arretes": { state: "0" }, "sensor.host_conteneurs_defaillants": { state: "1" } } },
     ],
   },
 ];

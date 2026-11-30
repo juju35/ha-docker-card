@@ -89,7 +89,31 @@ export const fmtBytesPair = (used, total, locale) => {
 };
 
 // A data size state in bytes, whatever unit Home Assistant displays it in (Portainer suggests MB).
-export const UNIT_BYTES = { B: 1, kB: 1e3, KB: 1e3, MB: 1e6, GB: 1e9, TB: 1e12, KiB: 1024, MiB: 1048576, GiB: 1073741824, TiB: 1099511627776 };
+// Home Assistant's UnitOfInformation (bits count an eighth of a byte).
+export const UNIT_BYTES = {
+  bit: 1 / 8,
+  kbit: 1e3 / 8,
+  Mbit: 1e6 / 8,
+  Gbit: 1e9 / 8,
+  B: 1,
+  kB: 1e3,
+  KB: 1e3,
+  MB: 1e6,
+  GB: 1e9,
+  TB: 1e12,
+  PB: 1e15,
+  EB: 1e18,
+  ZB: 1e21,
+  YB: 1e24,
+  KiB: 2 ** 10,
+  MiB: 2 ** 20,
+  GiB: 2 ** 30,
+  TiB: 2 ** 40,
+  PiB: 2 ** 50,
+  EiB: 2 ** 60,
+  ZiB: 2 ** 70,
+  YiB: 2 ** 80,
+};
 export const bytesOf = (s) => {
   const v = num(s);
   const k = UNIT_BYTES[s?.attributes?.unit_of_measurement ?? "B"];

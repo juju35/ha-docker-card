@@ -663,7 +663,9 @@ export class DockerBase extends HTMLElement {
     const total = Number.isFinite(cs.total) ? cs.total : null;
     if ((online && online.state !== "on") || (!online && total === null)) return { state: "unknown", cls: "idle" };
     if (cs.unhealthy > 0) return { state: "unhealthy", cls: "crit" };
-    const stopped = total && Number.isFinite(cs.running) ? Math.max(0, total - cs.running) : 0;
+    // Running unknown (its sensor unavailable or disabled): whether some are stopped is unknown, not "all running".
+    if (total && !Number.isFinite(cs.running)) return { state: "unknown", cls: "idle" };
+    const stopped = total ? Math.max(0, total - cs.running) : 0;
     if (stopped > 0) return { state: "stopped", cls: "warn", share: stopped / total };
     return { state: "running", cls: "ok" };
   }
@@ -720,19 +722,27 @@ export class DockerBase extends HTMLElement {
     )}</div></ha-card>`;
   }
 
+  // Dockhand: the total from its Containers sensor; running, unhealthy and pending updates from their own
+  // sensors (Dockhand integration 2.0+), else from the Containers sensor's attributes (older versions).
+  // A count whose sensor is unknown, unavailable or disabled (absent from the registry) is unknown (null: a
+  // dash, `?` for running), never 0.
   _containerStats(env) {
     if (env.source !== "dockhand") return this._countedContainerStats(env);
-    const s = this._s(env.entities.containers);
-    const total = num(s);
+    const e = env.entities;
+    const s = this._s(e.containers);
     const a = s?.attributes || {};
-    // An unknown or unavailable sensor has no attributes: its pending updates are unknown (a dash), not 0.
-    const known = !!s && s.state !== "unknown" && s.state !== "unavailable";
+    // The attributes' defaults only apply to an older Dockhand, whose Containers sensor carries them (an unknown
+    // or unavailable sensor has no attributes): on 2.0+, a count without its sensor stays unknown.
+    const legacy = "running" in a;
+    const count = (key, old) => (e[key] ? num(this._s(e[key])) : legacy ? old : null);
     return {
-      entity: env.entities.containers,
-      total,
-      running: a.running ?? null,
-      unhealthy: a.unhealthy ?? 0,
-      updates: known ? (a.pending_updates_total ?? a.pending_updates ?? 0) : null,
+      entity: e.containers,
+      runningEntity: e.containers_running ?? e.containers,
+      updatesEntity: e.pending_updates ?? e.containers,
+      total: num(s),
+      running: count("containers_running", a.running ?? null),
+      unhealthy: count("containers_unhealthy", a.unhealthy ?? 0),
+      updates: count("pending_updates", a.pending_updates_total ?? a.pending_updates ?? 0),
     };
   }
 
@@ -744,6 +754,8 @@ export class DockerBase extends HTMLElement {
     const upd = env.containers.map((ct) => this._s(ct.entities._update)).filter(Boolean);
     return {
       entity: env.entities.containers,
+      runningEntity: env.entities.containers,
+      updatesEntity: env.entities.containers,
       total: num(this._s(env.entities.containers)),
       running: num(this._s(env.entities._running)),
       unhealthy,
@@ -806,8 +818,9 @@ export class DockerBase extends HTMLElement {
       cpu: num(cpuS),
       mem: num(memS),
       cores: cpuS?.attributes?.cpu_count ?? va.Online_CPUs,
-      used: memS?.attributes?.memory_used_bytes ?? (usedMiB !== null ? usedMiB * 1048576 : undefined),
-      total: memS?.attributes?.memory_total_bytes ?? va.Memory_limit,
+      // Dockhand 2.0+: Memory used / Memory total sensors; before, attributes of Memory usage.
+      used: memS?.attributes?.memory_used_bytes ?? bytesOf(this._s(e.memory_used)) ?? (usedMiB !== null ? usedMiB * 1048576 : undefined),
+      total: memS?.attributes?.memory_total_bytes ?? bytesOf(this._s(e.memory_total)) ?? va.Memory_limit,
       cpuId: e.cpu_usage,
       memId: e.memory_usage,
     };

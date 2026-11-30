@@ -2,17 +2,20 @@
 // after the title only while the whole title fits beside it, else on its own line under the subtitle; its whole label
 // or its dot alone (always its dot alone at 200 px or less); nothing past the banner's ground strip or out of the
 // banner. In English, French, German, Hungarian, Greek and Russian, from 245 to 500 px.
-// Rendered in Chromium when Playwright and its browser are installed (or CHROMIUM_PATH); skipped otherwise.
+// Rendered in Chromium when Playwright and its browser are installed (or CHROMIUM_PATH); skipped otherwise, except in
+// CI, where it must run.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { devices, entities, states } from "../scripts/mock-states.mjs";
 import { source } from "./source.mjs";
 
-let chromium;
+let browser = null;
 try {
-  ({ chromium } = await import("playwright"));
-} catch {}
-const browser = await chromium?.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}).catch(() => null);
+  const { chromium } = await import("playwright");
+  browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+} catch (err) {
+  if (process.env.CI) throw err;
+}
 test.after(() => browser?.close());
 
 const LANGUAGES = ["en", "fr", "de", "hu", "el", "ru"];

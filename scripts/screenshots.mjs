@@ -14,6 +14,9 @@ import { gifs, shots } from "./screenshot-scenes.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cardJs = readFileSync(`${root}dist/docker-card.js`, "utf8");
+// The page clock is frozen at this moment, in UTC with an en-US locale, so no capture depends on when or where it
+// is rendered (the recorder history below is laid out from the card's own Date.now()).
+const NOW = Date.parse("2026-06-12T13:05:00Z");
 
 const THEMES = {
   light: {
@@ -51,9 +54,12 @@ const page_html = (theme, width) => `<!doctype html><html><head><meta charset="u
          font-family: Roboto, "Segoe UI", Helvetica, Arial, sans-serif; width: ${width}px; }
 </style></head><body><div id="root"></div></body></html>`;
 
-// Fresh page with the card mounted; window.__card points to it for the GIF scenarios.
+// Fresh page (in its own context, clock frozen at NOW) with the card mounted; window.__card points to it for the GIF
+// scenarios. Close it with page.context().close().
 const openCard = async (browser, s) => {
-  const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1000, height: 2400 } });
+  const context = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 1000, height: 2400 }, timezoneId: "UTC", locale: "en-US" });
+  const page = await context.newPage();
+  await page.clock.setFixedTime(NOW);
   page.on("pageerror", (err) => console.error(`${s.file}: ${err.message}`));
   await page.setContent(page_html(s.theme, s.width));
   await page.addScriptTag({ content: HA_CARD });
@@ -143,7 +149,7 @@ const recordGif = async (browser, g, fps = 15) => {
     }, t);
     await page.screenshot({ path: join(dir, `f${String(i).padStart(3, "0")}.png`), clip });
   }
-  await page.close();
+  await page.context().close();
   const out = `${root}screenshots/${g.file}.gif`;
   const fresh = join(dir, "out.gif");
   // Deterministic GIF: one palette computed from all the frames and an ordered (Bayer) dither, no random dithering.
@@ -157,9 +163,12 @@ const recordGif = async (browser, g, fps = 15) => {
   console.log(`screenshots/${g.file}.gif${written ? "" : " (unchanged)"}`);
 };
 
-const browser = await chromium.launch(
-  process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}
-);
+// --disable-partial-raster: every frame is rastered whole, so a moving stroke (the dashed animations) never leaves
+// a frame half updated from one render to the next.
+const browser = await chromium.launch({
+  args: ["--disable-partial-raster"],
+  ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+});
 const shotDir = mkdtempSync(join(tmpdir(), "dh-shots-"));
 for (const s of shots) {
   // A fresh page for each capture: the card script declares its classes and custom elements once per page.
@@ -174,7 +183,7 @@ for (const s of shots) {
   });
   const written = replaceIfChanged(fresh, `${root}screenshots/${s.file}.png`);
   console.log(`screenshots/${s.file}.png${written ? "" : " (unchanged)"}`);
-  await page.close();
+  await page.context().close();
 }
 rmSync(shotDir, { recursive: true });
 for (const g of gifs) await recordGif(browser, g);

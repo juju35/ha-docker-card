@@ -330,8 +330,11 @@ test("closing the confirmation gives the focus back to the button that opened it
   el._onClick(click([{ dataset: { action: "restart", entity: "button.web_restart", label: "web" } }]));
   el._onClick(click([{ dataset: { action: "confirm_cancel" } }]));
   assert.equal(focused.at(-1), '[data-action="restart"][data-entity="button.web_restart"]');
-  // Closed by a click elsewhere on the page: the focus is left where that click put it.
+  // Closed by a click elsewhere on the page: the focus is left where that click put it. Reopening right after a close
+  // is ignored for CONFIRM_GUARD_MS: move the last close out of that window so the dialog really reopens.
+  el._confirmClosedAt = 0;
   el._onClick(click([{ dataset: { action: "restart", entity: "button.web_restart", label: "web" } }]));
+  assert.ok(el._confirm);
   const n = focused.length;
   el.connectedCallback();
   el._outside.tap(click([node("body")]));

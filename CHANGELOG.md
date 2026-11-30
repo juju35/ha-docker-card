@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.9.8 - 2026-11-30
+
+### Fixes
+- Dockhand integration 2.0+: the containers gauge shows the running containers again (it showed `?/N`), and the header, the updates tile and the mini card's updates footer follow the unhealthy containers and pending updates again. They are read from the integration's own sensors (Running, Unhealthy containers, Pending updates), the memory used / total from its Memory used / Memory total sensors; the attributes of earlier versions are still read. A count whose sensor is unknown shows a dash, not 0 (#92).
+
 ## 3.9.7 - 2026-11-27
 
 ### Fixes

@@ -147,9 +147,9 @@ export class DockerMiniCard extends DockerCard {
     const images = this._s(e.image_count);
     if (images)
       foot.push(`<span class="clickable" role="button" tabindex="0" data-key="${esc(e.image_count)}" data-entity="${esc(e.image_count)}">${svgIcon(ICONS.image)}${esc(countText(images))} ${esc(this._tn("images_lc", images.state))}</span>`);
-    if (this._config.show_updates !== false && cs.entity && cs.updates !== undefined)
+    if (this._config.show_updates !== false && cs.updatesEntity && cs.updates !== undefined)
       foot.push(
-        `<span class="clickable ${cs.updates > 0 ? "upd" : ""}" role="button" tabindex="0" data-key="${esc(cs.entity)}" data-entity="${esc(cs.entity)}">${svgIcon(ICONS.update)}${esc(cs.updates ?? "—")} ${esc(
+        `<span class="clickable ${cs.updates > 0 ? "upd" : ""}" role="button" tabindex="0" data-key="${esc(cs.updatesEntity)}" data-entity="${esc(cs.updatesEntity)}">${svgIcon(ICONS.update)}${esc(cs.updates ?? "—")} ${esc(
           this._tn("updates_lc", cs.updates)
         )}</span>`
       );

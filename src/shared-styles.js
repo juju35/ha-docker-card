@@ -727,12 +727,24 @@ export class DockerBase extends HTMLElement {
     const a = s?.attributes || {};
     // An unknown or unavailable sensor has no attributes: its pending updates are unknown (a dash), not 0.
     const known = !!s && s.state !== "unknown" && s.state !== "unavailable";
+    const runS = this._s(env.entities.containers_running);
+    const unhS = this._s(env.entities.containers_unhealthy);
+    const updS = this._s(env.entities.pending_updates);
+    const updAttr = a.pending_updates_total ?? a.pending_updates;
+    const updates = known
+      ? updAttr !== undefined
+        ? updAttr
+        : env.entities.pending_updates
+        ? num(updS)
+        : 0
+      : null;
     return {
       entity: env.entities.containers,
+      updatesEntity: env.entities.pending_updates,
       total,
-      running: a.running ?? null,
-      unhealthy: a.unhealthy ?? 0,
-      updates: known ? (a.pending_updates_total ?? a.pending_updates ?? 0) : null,
+      running: a.running ?? num(runS),
+      unhealthy: a.unhealthy ?? num(unhS) ?? 0,
+      updates,
     };
   }
 
@@ -806,8 +818,8 @@ export class DockerBase extends HTMLElement {
       cpu: num(cpuS),
       mem: num(memS),
       cores: cpuS?.attributes?.cpu_count ?? va.Online_CPUs,
-      used: memS?.attributes?.memory_used_bytes ?? (usedMiB !== null ? usedMiB * 1048576 : undefined),
-      total: memS?.attributes?.memory_total_bytes ?? va.Memory_limit,
+      used: memS?.attributes?.memory_used_bytes ?? bytesOf(this._s(e.memory_used)) ?? (usedMiB !== null ? usedMiB * 1048576 : undefined),
+      total: memS?.attributes?.memory_total_bytes ?? bytesOf(this._s(e.memory_total)) ?? va.Memory_limit,
       cpuId: e.cpu_usage,
       memId: e.memory_usage,
     };

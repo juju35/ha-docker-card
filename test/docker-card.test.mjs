@@ -385,6 +385,55 @@ test("an unavailable containers sensor shows its pending updates as a dash, not 
   assert.equal(make(DockerCard, { ...baseStates(), "sensor.containers": { entity_id: "sensor.containers", state: "3", attributes: {} } })._containerStats(env).updates, 0);
 });
 
+test("ha-dockhand 2.0+ container count, running, unhealthy and pending updates sensors", () => {
+  const ents = {
+    ...entities,
+    "sensor.containers_running": { entity_id: "sensor.containers_running", device_id: "env", platform: "dockhand", translation_key: "containers_running" },
+    "sensor.containers_unhealthy": { entity_id: "sensor.containers_unhealthy", device_id: "env", platform: "dockhand", translation_key: "containers_unhealthy" },
+    "sensor.pending_updates": { entity_id: "sensor.pending_updates", device_id: "env", platform: "dockhand", translation_key: "pending_updates" },
+  };
+  const states = {
+    ...baseStates(),
+    "sensor.containers": { entity_id: "sensor.containers", state: "6", attributes: { state_class: "measurement" } },
+    "sensor.containers_running": { entity_id: "sensor.containers_running", state: "5", attributes: {} },
+    "sensor.containers_unhealthy": { entity_id: "sensor.containers_unhealthy", state: "1", attributes: {} },
+    "sensor.pending_updates": { entity_id: "sensor.pending_updates", state: "2", attributes: {} },
+  };
+  const env = resolve({ entities: ents, devices }).envs[0];
+  const el = make(DockerCard, states);
+  el._hass.entities = ents;
+  const cs = el._containerStats(env);
+  assert.equal(cs.total, 6);
+  assert.equal(cs.running, 5);
+  assert.equal(cs.unhealthy, 1);
+  assert.equal(cs.updates, 2);
+  assert.equal(cs.updatesEntity, "sensor.pending_updates");
+
+  // Gauge shows 5/6 (running/total) and updates tile shows 2 with sensor.pending_updates
+  const cardHtml = el._render();
+  assert.match(cardHtml, />5\/6</);
+  assert.match(cardHtml, /data-entity="sensor\.pending_updates"/);
+
+  const mini = make(DockerMiniCard, states);
+  mini._hass.entities = ents;
+  const miniHtml = mini._render();
+  assert.match(miniHtml, />5\/6</);
+  assert.match(miniHtml, /data-entity="sensor\.pending_updates"/);
+  assert.match(miniHtml, /2 updates/);
+
+  // When all containers run
+  const allRunningStates = { ...states, "sensor.containers_running": { entity_id: "sensor.containers_running", state: "6", attributes: {} } };
+  const allRunningCard = make(DockerCard, allRunningStates);
+  allRunningCard._hass.entities = ents;
+  assert.match(allRunningCard._render(), />6\/6</);
+
+  // When running sensor is unavailable, gauge falls back to ?/N
+  const unavailStates = { ...states, "sensor.containers_running": { entity_id: "sensor.containers_running", state: "unavailable", attributes: {} } };
+  const unavailCard = make(DockerCard, unavailStates);
+  unavailCard._hass.entities = ents;
+  assert.match(unavailCard._render(), />\?\/6</);
+});
+
 test("a stack whose container count is unavailable leaves it out of its detail line", () => {
   const devs = { ...devices, stk: { id: "stk", name: "Docker host – Stacks – app", model: "Stack", via_device_id: "env" } };
   const ents = {

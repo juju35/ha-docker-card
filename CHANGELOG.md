@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.9.8 - 2026-11-30
+
+### Fixes
+- Dockhand: support dedicated container count, running, unhealthy, and pending updates sensors introduced in ha-dockhand 2.0+ alongside older attribute fallbacks (#92).
+
 ## 3.9.7 - 2026-11-27
 
 ### Fixes

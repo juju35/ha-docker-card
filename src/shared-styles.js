@@ -194,8 +194,8 @@ export const DK_BANNER_STYLE = `
   /* The classic header ended with 8 px of padding: the content keeps that gap under the quay strip. */
   .banner + .content { padding-top: 10px; }
   .banner + .content:empty { display: none; }
-  /* Narrow card: no room for the scene beside the text, the sky alone stays. */
-  @container dk-card (max-width: 359px) { .dk-scene { display: none; } .banner .header { right: 0; } :host([mini]) .banner .header { right: 30px; } }
+  /* Narrow card (a phone in portrait is often 320-359 px): the scene shrinks beside the text; below 320 px it would be too small, the sky alone stays. */
+  @container dk-card (max-width: 319px) { .dk-scene { display: none; } .banner .header { right: 0; } :host([mini]) .banner .header { right: 30px; } }
   .dk-cloud { fill: #fff; opacity: .92; animation: dk-drift 4s ease-in-out infinite alternate; }
   .night .dk-cloud { opacity: .1; }
   .dk-bob { animation: dk-bob 3s ease-in-out infinite; }

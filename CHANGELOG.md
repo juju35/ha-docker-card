@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.9.9 - 2026-12-08
+
+### Fixes
+- The illustrated header keeps its whale on cards 320 to 359 px wide (a phone in portrait), drawn smaller; it was hidden below 360 px, leaving the sky and the quay strip alone. Only cards narrower than 320 px drop it.
+
 ## 3.9.8 - 2026-11-30
 
 ### Fixes

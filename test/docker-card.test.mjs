@@ -771,6 +771,28 @@ test("CPU and RAM thresholds: defaults 70/90 and 80/95, overridable in the confi
   }
 });
 
+test("Editors: schema and labels set again once the language's translations are in", () => {
+  const { DockerCardEditor: Editor, STRINGS, document } = load("docker-card.js", ["DockerCardEditor", "STRINGS", "document"]);
+  document.createElement = () => ({ addEventListener() {} });
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...STRINGS.fr };
+  for (const k of Object.keys(fr)) STRINGS.fr[k] = STRINGS.en[k];
+  const editor = new Editor();
+  editor.appendChild = (el) => (editor._el = el);
+  const config = { type: "custom:docker-card", language: "fr" };
+  editor.setConfig(config);
+  editor.hass = { states: {}, entities: {}, devices: {}, language: "en" };
+  const form = editor._form;
+  const [schema, label] = [form.schema, form.computeLabel];
+  assert.equal(label({ name: "show_title" }), STRINGS.en.show_title);
+  Object.assign(STRINGS.fr, fr);
+  // The redraw the translations loader asks for once the file is in.
+  editor.setConfig(config);
+  assert.notEqual(form.schema, schema);
+  assert.notEqual(form.computeLabel, label);
+  assert.equal(form.computeLabel({ name: "show_title" }), fr.show_title);
+});
+
 test("Editors: CPU and RAM threshold fields in the full and mini card editors", () => {
   for (const Editor of [DockerCardEditor, DockerMiniCardEditor]) {
     const editor = new Editor();

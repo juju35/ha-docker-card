@@ -75,13 +75,6 @@ export class DockerEditorBase extends HTMLElement {
     const toggles = this._toggles(envOf(this._config));
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (s) => {
-        // Threshold fields: "CPU: orange from", "RAM: red from".
-        const m = /^(cpu|ram)_(warning|critical)$/.exec(s.name);
-        const tr = (k) => t(this._hass, this._config, k);
-        return m ? `${tr(m[1] === "ram" ? "memory" : m[1])}: ${tr(`threshold_${m[2]}`)}` : tr(s.name);
-      };
-      this._form.computeHelper = (s) => STRINGS[lang(this._hass, this._config)][`${s.name}_helper`];
       this._form.addEventListener("value-changed", (ev) => {
         ev.stopPropagation();
         const config = { ...ev.detail.value };
@@ -107,10 +100,21 @@ export class DockerEditorBase extends HTMLElement {
       this._dataKey = dataKey;
       this._form.data = data;
     }
-    const schemaKey = JSON.stringify([envs, lang(this._hass, this._config)]);
+    // The schema carries translated option labels: it is set again when they change too, e.g. once the language's
+    // translations have loaded after a first render in English, with new label functions so that the field names
+    // are translated again as well.
+    const schema = this._schema(envs);
+    const schemaKey = JSON.stringify([envs, lang(this._hass, this._config), schema]);
     if (schemaKey !== this._schemaKey) {
       this._schemaKey = schemaKey;
-      this._form.schema = this._schema(envs);
+      this._form.computeLabel = (s) => {
+        // Threshold fields: "CPU: orange from", "RAM: red from".
+        const m = /^(cpu|ram)_(warning|critical)$/.exec(s.name);
+        const tr = (k) => t(this._hass, this._config, k);
+        return m ? `${tr(m[1] === "ram" ? "memory" : m[1])}: ${tr(`threshold_${m[2]}`)}` : tr(s.name);
+      };
+      this._form.computeHelper = (s) => STRINGS[lang(this._hass, this._config)][`${s.name}_helper`];
+      this._form.schema = schema;
     }
   }
 }

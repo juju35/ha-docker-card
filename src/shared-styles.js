@@ -148,7 +148,7 @@ export const dkScene = (uid, night, state, stoppedShare = 0) => {
     : `<circle cx="40" cy="14" r="9" fill="#ffd65a" opacity=".28"/><circle cx="40" cy="14" r="6" fill="#ffd65a"/>`;
   return `<svg class="dk-scene dk-${state}" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
     <defs><linearGradient id="dk-sea-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night ? "#1b4470" : "#5cbdf0"}"/><stop offset="1" stop-color="${night ? "#12304f" : "#3aa4e0"}"/></linearGradient></defs>
-    ${stars}${sun}<g transform="translate(90 12)"><path class="dk-cloud" d="M-14,4 C-17,4 -18,0 -14.5,-1 C-14,-5 -8,-6 -6,-3 C-4,-8 4,-8 5,-2 C9,-3 12,0 10,4 Z"/></g>
+    ${stars}${sun}<g transform="translate(90 12)"><g class="dk-cloud"><g transform="scale(.55)"><g class="puff"><circle cx="-17" cy="0" r="7.5"/><circle cx="-8" cy="-7" r="9.5"/><circle cx="5" cy="-10" r="12"/><circle cx="17" cy="-3" r="9"/><circle cx="25" cy="2" r="5.6"/><rect x="-25" y="-2" width="56" height="9.6" rx="4.8"/></g><path class="hi" d="M-15 -6a9 9 0 0 1 9 -7M-1 -17a11 11 0 0 1 9 -2.4"/><path class="lo" d="M-7 3a7 7 0 0 1 9 -5M9 4a8 8 0 0 1 9 -6"/></g></g></g>
     <rect y="58" width="200" height="22" fill="url(#dk-sea-${uid})"/>
     <g class="dk-bob"><g transform="translate(66 62)"><g class="dk-whale">
       <path d="M0 -4 C0 -14 14 -18 40 -18 H82 C90 -18 94 -16 96 -12 C100 -16 106 -24 112 -24 C110 -18 108 -12 102 -8 C98 4 82 12 56 12 C24 12 0 8 0 -4Z" fill="#2496ed"/>
@@ -196,8 +196,9 @@ export const DK_BANNER_STYLE = `
   .banner + .content:empty { display: none; }
   /* Narrow card (a phone in portrait is often 320-359 px): the scene shrinks beside the text; below 320 px it would be too small, the sky alone stays. */
   @container dk-card (max-width: 319px) { .dk-scene { display: none; } .banner .header { right: 0; } :host([mini]) .banner .header { right: 30px; } }
-  .dk-cloud { fill: #fff; opacity: .92; animation: dk-drift 4s ease-in-out infinite alternate; }
-  .night .dk-cloud { opacity: .1; }
+  .dk-cloud .puff { fill: #f1f7fd; } .dk-cloud .hi, .dk-cloud .lo { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; } .dk-cloud .lo { stroke: #b7cfe6; opacity: .75; }
+  .dk-cloud { animation: dk-drift 4s ease-in-out infinite alternate; }
+  .night .dk-cloud .puff { fill: #485c7e; } .night .dk-cloud .hi { opacity: .22; } .night .dk-cloud .lo { stroke: #2c3c5b; }
   .dk-bob { animation: dk-bob 3s ease-in-out infinite; }
   .dk-wave { animation: dk-wave 3s ease-in-out infinite; }
   .dk-spout { animation: dk-spout 3s ease-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }

@@ -2,7 +2,7 @@
 // Full card
 // ---------------------------------------------------------------------------
 import { ICONS } from "./core.js";
-import { bytesOf, countText, esc, fmtBytes, fmtBytesPair, fmtPct, num, stateClass, svgIcon } from "./helpers.js";
+import { bytesOf, countText, esc, fmtBytes, fmtBytesPair, fmtPct, isSkippedUpdate, num, stateClass, svgIcon } from "./helpers.js";
 import { findEnv, listEnvs } from "./registry-based-resolution.js";
 import { BASE_STYLE, DIALOG_STYLE, DockerBase, HIST_REFRESH, HIST_WAIT, HIST_WINDOW, MOTION_STYLE, rangeText, spark } from "./shared-styles.js";
 
@@ -81,6 +81,7 @@ export const FULL_STYLE = `
   .badge-update { color: var(--dh-orange); }
   .badge-update .icon { width: 18px; height: 18px; }
   .ctrl.badge-update { color: var(--dh-orange); }
+  .badge-update.skipped, .ctrl.badge-update.skipped { color: var(--secondary-text-color); }
   .ct-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
   .ct-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 8px; height: 30px; box-sizing: border-box;
                border: 1px solid var(--divider-color, rgba(127,127,127,.25)); border-radius: 8px; color: var(--secondary-text-color); }
@@ -315,18 +316,20 @@ export class DockerCard extends DockerBase {
   // Pending update of a stack or container. An update entity that can install (a container image, Dockhand or
   // Portainer) is a button asking for confirmation, then calling update.install; disabled while unavailable or
   // installing. Otherwise (stack updates binary sensor, show_controls: false, no install support) a badge that
-  // opens the more-info dialog.
+  // opens the more-info dialog. Grey, with its own tooltip, for an update skipped in Home Assistant.
   _updateBadge(upd, label) {
     const id = upd.entity_id;
     const features = upd.attributes?.supported_features;
+    const skipped = isSkippedUpdate(upd);
+    const cls = skipped ? "badge-update skipped" : "badge-update";
     const canInstall = id.startsWith("update.") && this._config.show_controls !== false && (features === undefined || (features & 1) === 1);
     if (canInstall) {
       const off = upd.state === "unavailable" || !!upd.attributes?.in_progress;
-      return `<button type="button" class="ctrl badge-update" title="${esc(this._t("install"))}" aria-label="${esc(this._t("install"))} ${esc(label)}" data-key="update" data-action="install" data-entity="${esc(
+      return `<button type="button" class="ctrl ${cls}" title="${esc(this._t(skipped ? "install_skipped" : "install"))}" aria-label="${esc(this._t(skipped ? "install_skipped" : "install"))} ${esc(label)}" data-key="update" data-action="install" data-entity="${esc(
         id
       )}" data-label="${esc(label)}"${off ? " disabled" : ""}>${svgIcon(ICONS.install)}</button>`;
     }
-    return `<span class="badge-update clickable" role="button" tabindex="0" title="${esc(this._t("update_available"))}" data-key="update" data-entity="${esc(id)}">${svgIcon(
+    return `<span class="${cls} clickable" role="button" tabindex="0" title="${esc(this._t(skipped ? "update_skipped" : "update_available"))}" data-key="update" data-entity="${esc(id)}">${svgIcon(
       ICONS.update
     )}</span>`;
   }
@@ -349,7 +352,7 @@ export class DockerCard extends DockerBase {
 
   _containerProblem(ct) {
     const e = ct.entities;
-    return stateClass(this._s(e.state)?.state) !== "ok" || this._s(e._update)?.state === "on" || this._health(e) === "unhealthy";
+    return stateClass(this._s(e.state)?.state) !== "ok" || this._pendingUpdate(this._s(e._update)) || this._health(e) === "unhealthy";
   }
 
   _stacks(env) {
@@ -404,7 +407,7 @@ export class DockerCard extends DockerBase {
       const usage = this._ctUsage(e);
       const state = this._s(e.state);
       const upd = this._s(e._update);
-      const hasUpd = upd?.state === "on";
+      const hasUpd = this._pendingUpdate(upd);
       const cls = stateClass(state?.state);
       const unhealthy = this._health(e) === "unhealthy";
       const problem = this._containerProblem(ct);

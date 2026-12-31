@@ -695,6 +695,35 @@ const withUpdate = (attributes = {}, state = "on") => {
   return el;
 };
 
+test("show_skipped: an update skipped in Home Assistant is listed with a grey button, only when asked", () => {
+  const skipped = { installed_version: "1", latest_version: "2", skipped_version: "2" };
+  const render = (attributes, config) => {
+    const el = withUpdate(attributes, "off");
+    Object.assign(el._config, config);
+    return el._render();
+  };
+  assert.doesNotMatch(render(skipped, {}), /data-key="update"/);
+  const html = render(skipped, { show_skipped: true });
+  assert.match(html, /class="ctrl badge-update skipped" title="Update \(skipped\)"[^>]*data-action="install" data-entity="update.web"/);
+  assert.match(render(skipped, { show_skipped: true, show_controls: false }), /<span class="badge-update skipped clickable"[^>]*title="Update skipped"/);
+  // Nothing skipped, a skipped version that is no longer the latest, or one already installed: no update.
+  for (const a of [{ ...skipped, skipped_version: null }, { ...skipped, latest_version: "3" }, { ...skipped, installed_version: "2" }])
+    assert.doesNotMatch(render(a, { show_skipped: true }), /data-key="update"/);
+  // An available update keeps its orange button.
+  const on = withUpdate({ installed_version: "1", latest_version: "2", skipped_version: null });
+  on._config.show_skipped = true;
+  assert.match(on._render(), /class="ctrl badge-update" title="Update"/);
+});
+
+test("show_skipped: only_problems keeps a running container whose update is skipped", () => {
+  const el = withUpdate({ installed_version: "1", latest_version: "2", skipped_version: "2" }, "off");
+  const ct = { entities: { state: "binary_sensor.ok", _update: "update.web" } };
+  el._hass.states["binary_sensor.ok"] = { entity_id: "binary_sensor.ok", state: "running", attributes: {} };
+  assert.equal(el._containerProblem(ct), false);
+  el._config.show_skipped = true;
+  assert.equal(el._containerProblem(ct), true);
+});
+
 test("an available image update is a button that confirms, then calls update.install", async () => {
   const el = withUpdate();
   const html = el._render();

@@ -140,6 +140,17 @@ test("without the host totals (disabled by default) CPU is the containers' sum p
   delete entities[limit.entity_id];
 });
 
+test("show_skipped: the updates counter includes the updates skipped in Home Assistant", () => {
+  const attributes = { installed_version: "1", latest_version: "2", skipped_version: "2" };
+  const st = { ...states, "update.grafana_image": { ...states["update.grafana_image"], attributes } };
+  const updates = (config) => {
+    const el = make(DockerCard, { environment: "ep", ...config }, st);
+    return el._countedContainerStats(resolve({ states: st, entities, devices }).envs.find((e) => e.id === "ep")).updates;
+  };
+  assert.equal(updates({}), 1);
+  assert.equal(updates({ show_skipped: true }), 2);
+});
+
 test("containers list: search filters by name, sort by CPU or memory puts the highest first", () => {
   // web gets a high CPU and a low memory use: CPU and memory sorts give opposite orders.
   const ents = { ...entities };

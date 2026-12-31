@@ -2,7 +2,7 @@
 // Shared styles
 // ---------------------------------------------------------------------------
 import { ICONS, SOURCES } from "./core.js";
-import { bytesOf, esc, fmtLang, fmtPct, level, morph, normalizeConfig, num, sameSig, svgIcon, t, thresholds, tn } from "./helpers.js";
+import { bytesOf, esc, fmtLang, fmtPct, isSkippedUpdate, level, morph, normalizeConfig, num, sameSig, svgIcon, t, thresholds, tn } from "./helpers.js";
 import { findEnv } from "./registry-based-resolution.js";
 
 export const BASE_STYLE = `
@@ -765,6 +765,11 @@ export class DockerBase extends HTMLElement {
     };
   }
 
+  // Image update to list and count: available, or skipped in Home Assistant with show_skipped.
+  _pendingUpdate(s) {
+    return s?.state === "on" || (this._config.show_skipped === true && isSkippedUpdate(s));
+  }
+
   // Monitor Docker and Portainer: running and total come from their own sensors, unhealthy and updates are
   // counted on the containers. No update entity at all (Monitor Docker): `updates` undefined, no updates
   // tile nor footer.
@@ -778,7 +783,7 @@ export class DockerBase extends HTMLElement {
       total: num(this._s(env.entities.containers)),
       running: num(this._s(env.entities._running)),
       unhealthy,
-      updates: upd.length ? upd.filter((u) => u.state === "on").length : undefined,
+      updates: upd.length ? upd.filter((u) => this._pendingUpdate(u)).length : undefined,
     };
   }
 

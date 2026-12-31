@@ -131,6 +131,7 @@ show_counts: true
 show_stacks: true
 show_containers: true
 show_controls: true
+show_skipped: false
 only_problems: false
 expand_stacks: false
 expand_containers: false
@@ -171,13 +172,14 @@ language: fr
 | `show_stacks` | both | `true` | Stacks list |
 | `show_containers` | both | `false` (`true` for Monitor Docker) | Containers list |
 | `show_controls` | both | `true` | Start / stop, restart and image update buttons (`false`: the update icon only opens the update entity) |
+| `show_skipped` | both | `false` | Also show the image updates skipped in Home Assistant, with a grey button: they are listed, counted and kept by `only_problems`, and can still be installed from the card. Dockhand's updates counter comes from its own sensor and does not depend on this option |
 | `only_problems` | both | `false` | Only list stacks and containers that are stopped, unhealthy, out of sync or have an update |
 | `expand_stacks` | both | `false` | Stacks list expanded when the card loads (click the section title to fold / unfold) |
 | `expand_containers` | both | `false` | Containers list expanded when the card loads (click the section title to fold / unfold) |
 | `show_updates` | mini | `true` | Pending updates in the footer |
 | `cpu_warning` / `cpu_critical` | both | `70` / `90` | CPU usage (%) from which the CPU gauge or row turns orange / red |
 | `ram_warning` / `ram_critical` | both | `80` / `95` | RAM usage (%) from which the RAM gauge or row turns orange / red (`memory_warning` / `memory_critical` before 3.5.0, still read) |
-| `zoom` | mini | `true` | Detail button at the top right: switches to the full card and back (`false` removes it). The full card shown follows the full card's options (`show_system`, `show_counts`, `show_stacks`, `show_containers`, `show_controls`, `only_problems`, `expand_stacks`, `expand_containers`), also set on the mini card |
+| `zoom` | mini | `true` | Detail button at the top right: switches to the full card and back (`false` removes it). The full card shown follows the full card's options (`show_system`, `show_counts`, `show_stacks`, `show_containers`, `show_controls`, `show_skipped`, `only_problems`, `expand_stacks`, `expand_containers`), also set on the mini card |
 | `language` | both | Auto | Force language: `en`, `fr`, `de`, `es`, `sr`, `sr-Latn`, `it`, `nl`, `pt`, `pl`, `ro`, `da`, `sv`, `bg`, `ru`, `uk`, `hu`, `sk`, `cs`, `sl`, `lv` or `el` (auto-detects from HA settings) |
 
 ## Upgrading from ha-dockhand-card

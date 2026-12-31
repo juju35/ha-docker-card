@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 3.11.0 - 2026-12-31
+
+### Features
+- New `show_skipped` option (off by default), on both cards and in their visual editors: the container image updates skipped in Home Assistant stay on the card. They have a grey button, are kept by `only_problems`, count as pending updates with Portainer, and can still be installed from the card.
 
 ### Performance
 - The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.

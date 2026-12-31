@@ -131,6 +131,7 @@ export class DockerCardEditor extends DockerEditorBase {
       ["show_stacks", true],
       ["show_containers", false],
       ["show_controls", true],
+      ["show_skipped", false],
       ["only_problems", false],
       ["expand_stacks", false],
       ["expand_containers", false],

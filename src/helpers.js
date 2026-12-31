@@ -173,6 +173,12 @@ export const thresholds = (config, metric) =>
     return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : THRESHOLDS[key];
   });
 
+// Image update skipped in Home Assistant: the entity is "off" while its latest version is the skipped one.
+export const isSkippedUpdate = (s) => {
+  const a = s?.attributes;
+  return s?.state === "off" && !!a?.skipped_version && a.skipped_version === a.latest_version && a.skipped_version !== a.installed_version;
+};
+
 // Status → color class for containers and stacks.
 export const stateClass = (state) => {
   switch (String(state || "").toLowerCase()) {

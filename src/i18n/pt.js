@@ -57,6 +57,7 @@ export default {
   show_system: "Mostrar CPU, memória e contentores",
   show_title: "Mostrar o título",
   show_subtitle: "Mostrar o subtítulo",
+  animations: "Animações",
   illustration: "Ilustração",
   illustration_theme: "Tema da ilustração",
   theme_auto: "Automático (segue o tema)",

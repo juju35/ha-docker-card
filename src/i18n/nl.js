@@ -57,6 +57,7 @@ export default {
   show_system: "CPU, geheugen en containers tonen",
   show_title: "Titel tonen",
   show_subtitle: "Ondertitel tonen",
+  animations: "Animaties",
   illustration: "Illustratie",
   illustration_theme: "Thema van de illustratie",
   theme_auto: "Automatisch (volgt het thema)",

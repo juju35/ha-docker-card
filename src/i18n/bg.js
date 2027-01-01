@@ -58,6 +58,7 @@ export default {
   show_system: "Покажи CPU, памет и контейнери",
   show_title: "Показване на заглавието",
   show_subtitle: "Показване на подзаглавието",
+  animations: "Анимации",
   illustration: "Илюстрация",
   illustration_theme: "Тема на илюстрацията",
   theme_auto: "Автоматично (следва темата)",

@@ -57,6 +57,7 @@ export default {
   show_system: "Vis CPU, hukommelse og containere",
   show_title: "Vis titel",
   show_subtitle: "Vis undertitel",
+  animations: "Animationer",
   illustration: "Illustration",
   illustration_theme: "Illustrationstema",
   theme_auto: "Automatisk (følger temaet)",

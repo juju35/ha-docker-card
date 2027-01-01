@@ -63,6 +63,7 @@ export default {
   show_system: "Zobraziť CPU, pamäť a kontajnery",
   show_title: "Zobraziť názov",
   show_subtitle: "Zobraziť podnázov",
+  animations: "Animácie",
   illustration: "Ilustrácia",
   illustration_theme: "Téma ilustrácie",
   theme_auto: "Automaticky (podľa témy)",

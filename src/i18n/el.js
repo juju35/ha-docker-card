@@ -58,6 +58,7 @@ export default {
   show_system: "Εμφάνιση CPU, μνήμης και κοντέινερ",
   show_title: "Εμφάνιση τίτλου",
   show_subtitle: "Εμφάνιση υπότιτλου",
+  animations: "Κινούμενα σχέδια",
   illustration: "Εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",

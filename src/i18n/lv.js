@@ -64,6 +64,7 @@ export default {
   show_system: "Rādīt CPU, atmiņu un konteinerus",
   show_title: "Rādīt virsrakstu",
   show_subtitle: "Rādīt apakšvirsrakstu",
+  animations: "Animācijas",
   illustration: "Ilustrācija",
   illustration_theme: "Ilustrācijas tēma",
   theme_auto: "Automātiski (atbilstoši tēmai)",

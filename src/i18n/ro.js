@@ -69,6 +69,7 @@ export default {
   show_system: "Afișează CPU, memoria și containerele",
   show_title: "Afișează titlul",
   show_subtitle: "Afișează subtitlul",
+  animations: "Animații",
   illustration: "Ilustrație",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",

@@ -47,7 +47,7 @@ export default {
   install_skipped: "Posodobi (preskočena)",
   confirm_install: "Želite posodobiti sliko {name}?",
   all_ok: "Ni posebnosti",
-  no_env: "Ni bilo mogoče najti nobenega okolja Docker. Ali je integracija Dockhand, Monitor Docker ali Portainer nameščena?",
+  no_env: "Ni bilo mogoče najti nobenega okolja Docker. Ali je integracija Dockhand, Monitor Docker, Portainer ali Unraid nameščena?",
   unknown_env: "Okolja ni bilo mogoče najti",
   no_registry: "Ta kartica zahteva Home Assistant 2024.8 ali novejši.",
   state_running: "Se izvaja",

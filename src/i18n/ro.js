@@ -48,7 +48,7 @@ export default {
   install_skipped: "Actualizează (omisă)",
   confirm_install: "Actualizați imaginea {name}?",
   all_ok: "Nimic de semnalat",
-  no_env: "Nu a fost găsit niciun mediu Docker. Este instalată integrarea Dockhand, Monitor Docker sau Portainer?",
+  no_env: "Nu a fost găsit niciun mediu Docker. Este instalată integrarea Dockhand, Monitor Docker, Portainer sau Unraid?",
   unknown_env: "Mediul nu a fost găsit",
   no_registry: "Acest card necesită Home Assistant 2024.8 sau o versiune ulterioară.",
   state_running: "Pornit",

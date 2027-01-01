@@ -36,7 +36,7 @@ export default {
   install_skipped: "Uppdatera (överhoppad)",
   confirm_install: "Uppdatera avbildningen för {name}?",
   all_ok: "Inget att rapportera",
-  no_env: "Ingen Docker-miljö hittades. Är integrationen Dockhand, Monitor Docker eller Portainer installerad?",
+  no_env: "Ingen Docker-miljö hittades. Är integrationen Dockhand, Monitor Docker, Portainer eller Unraid installerad?",
   unknown_env: "Miljön hittades inte",
   no_registry: "Det här kortet kräver Home Assistant 2024.8 eller senare.",
   state_running: "Körs",

@@ -2,7 +2,7 @@
 // Visual editors (ha-form)
 // ---------------------------------------------------------------------------
 import { LANGUAGES, THRESHOLDS, lang, normalizeConfig, t } from "./helpers.js";
-import { listEnvs } from "./registry-based-resolution.js";
+import { findEnv, listEnvs } from "./registry-based-resolution.js";
 import { STRINGS } from "./i18n/strings.js";
 
 // Editor fields other than toggles and thresholds, left out of the YAML at their default.
@@ -62,9 +62,10 @@ export class DockerEditorBase extends HTMLElement {
   }
 
   // [name, default] for the selected environment (`environment` id, else the first one listed).
-  // Monitor Docker has no stacks: its containers list is shown by default.
+  // Monitor Docker and Unraid have no stacks: their containers list is shown by default.
   _toggles(environment) {
-    const md = String(environment || "").startsWith("monitor_docker.");
+    const source = this._hass && findEnv(this._hass, { environment }).env?.source;
+    const md = String(environment || "").startsWith("monitor_docker.") || source === "unraid" || source === "unraid_management_agent";
     return this.constructor.toggles.map(([name, def]) => [name, name === "show_containers" ? md : def]);
   }
 

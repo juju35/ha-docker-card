@@ -774,17 +774,33 @@ export class DockerBase extends HTMLElement {
   // counted on the containers. No update entity at all (Monitor Docker): `updates` undefined, no updates
   // tile nor footer.
   _countedContainerStats(env) {
-    const unhealthy = env.containers.filter((ct) => this._health(ct.entities) === "unhealthy").length;
+    const list = env.containers;
+    // An Unraid server gives no count: its containers are counted. Running is unknown while none answers.
+    const answers = this._isUnraid(env) ? list.map((ct) => this._ctState(ct.entities)).filter((s) => s && s !== "unavailable" && s !== "unknown") : null;
+    const unhealthy = list.filter((ct) => this._health(ct.entities) === "unhealthy").length;
     const upd = env.containers.map((ct) => this._s(ct.entities._update)).filter(Boolean);
     return {
       entity: env.entities.containers,
       runningEntity: env.entities.containers,
-      updatesEntity: env.entities.containers,
-      total: num(this._s(env.entities.containers)),
-      running: num(this._s(env.entities._running)),
+      updatesEntity: env.entities.containers ?? env.entities._updates ?? upd[0]?.entity_id,
+      total: answers ? list.length : num(this._s(env.entities.containers)),
+      running: answers ? (answers.length ? answers.filter((s) => s === "running").length : null) : num(this._s(env.entities._running)),
       unhealthy,
       updates: upd.length ? upd.filter((u) => this._pendingUpdate(u)).length : undefined,
     };
+  }
+
+  // The state of a container, lower case: its state sensor's, or its switch's on an Unraid server (a paused container is
+  // on for the Unraid integration, which says it in an attribute).
+  _ctState(e) {
+    const s = this._s(e.state);
+    if (!s?.entity_id.startsWith("switch.") || !["on", "off"].includes(s.state)) return s?.state;
+    if (s.state === "off") return "stopped";
+    return /^paused$/i.test(s.attributes?.status ?? "") ? "paused" : "running";
+  }
+
+  _isUnraid(env) {
+    return env?.source === "unraid" || env?.source === "unraid_management_agent";
   }
 
   // Host OS and architecture: Dockhand's platform sensor, Portainer's OS and architecture sensors (disabled
@@ -798,6 +814,10 @@ export class DockerBase extends HTMLElement {
     if (env.source === "monitor_docker") {
       const va = this._s(e.host_docker_version)?.attributes || {};
       return [va.OS, va.Architecture].filter(Boolean).join(" ");
+    }
+    if (this._isUnraid(env)) {
+      const version = this._hass.devices?.[env.id]?.sw_version;
+      return version ? `Unraid ${version}` : "Unraid";
     }
     if (env.source === "portainer") return [known(e._os), known(e._arch)].filter(Boolean).join(" ");
     return this._s(e.host_platform)?.state;
@@ -862,8 +882,8 @@ export class DockerBase extends HTMLElement {
     return this._s(e.health)?.state ?? this._s(e.state)?.attributes?.health;
   }
 
-  // Containers list shown: an explicit show_containers, else only for Monitor Docker, which has no stacks.
+  // Containers list shown: an explicit show_containers, else only for Monitor Docker and Unraid, which have no stacks.
   _showContainers(env) {
-    return this._config.show_containers ?? env?.source === "monitor_docker";
+    return this._config.show_containers ?? (env?.source === "monitor_docker" || this._isUnraid(env));
   }
 }

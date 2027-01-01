@@ -47,7 +47,7 @@ export default {
   install_skipped: "Оновити (пропущено)",
   confirm_install: "Оновити образ {name}?",
   all_ok: "Усе гаразд",
-  no_env: "Середовище Docker не знайдено. Чи встановлено інтеграцію Dockhand, Monitor Docker або Portainer?",
+  no_env: "Середовище Docker не знайдено. Чи встановлено інтеграцію Dockhand, Monitor Docker, Portainer або Unraid?",
   unknown_env: "Середовище не знайдено",
   no_registry: "Ця картка потребує Home Assistant 2024.8 або новішої версії.",
   state_running: "Запущений",

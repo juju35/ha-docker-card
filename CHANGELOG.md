@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- **Unraid**: the containers of an Unraid server, from the Unraid Management Agent or the Unraid integration: state, start / stop, restart, image updates, and CPU and memory where their sensors are enabled, on the server's device or on a device each. The gauges show the server's CPU and RAM. An environment shown by default stays the one it was (#115).
+
 ## 3.12.0 - 2027-01-01
 
 ### Features

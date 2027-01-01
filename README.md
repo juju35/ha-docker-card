@@ -18,7 +18,8 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/logo.png" alt="Dockhand" width="64">&nbsp;&nbsp;
   <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/monitor_docker.png" alt="Monitor Docker" width="64">&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/portainer.svg" alt="Portainer" height="64">
+  <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/portainer.svg" alt="Portainer" height="64">&nbsp;&nbsp;
+  <a href="https://unraid.net"><img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/unraid.svg" alt="Unraid" width="96"></a>
 </p>
 
 Lovelace cards for Home Assistant to monitor and control Docker hosts: CPU, memory, containers, stacks and pending updates at a glance.
@@ -27,7 +28,8 @@ Supported integrations:
 
 - [Dockhand](https://github.com/raetha/ha-dockhand) — environments managed by [Dockhand](https://dockhand.pro), with stacks, Git sync and image updates;
 - [Monitor Docker](https://github.com/ualex73/monitor_docker) — Docker hosts and their containers;
-- [Portainer](https://www.home-assistant.io/integrations/portainer/) — Portainer endpoints, their stacks and containers, with image updates.
+- [Portainer](https://www.home-assistant.io/integrations/portainer/) — Portainer endpoints, their stacks and containers, with image updates;
+- [Unraid Management Agent](https://github.com/tinkerologie/ha-unraid-management-agent) and [Unraid](https://github.com/tinkerologie/ha-unraid) — the containers of an Unraid server, with image updates.
 
 Entities are **discovered automatically**, you don't have to pick them one by one, and it works whatever your Home Assistant language.
 
@@ -41,14 +43,14 @@ Entities are **discovered automatically**, you don't have to pick them one by on
 
 - Two cards: a full **Docker Card** and a compact **Docker Mini Card**
 - Animated illustrated header: the Docker whale carries its containers on the sea, coloured by the host's state (running, some stopped, unhealthy, offline), with a day and a night picture
-- Automatic discovery of the Dockhand environments, Monitor Docker instances and Portainer endpoints (several of each supported)
+- Automatic discovery of the Dockhand environments, Monitor Docker instances, Portainer endpoints and Unraid servers (several of each supported)
 - CPU, memory and running containers gauges, Docker version and connection type
 - CPU and RAM over the last 24 hours (recorder statistics), drawn behind the CPU and RAM gauges and, on the mini card, behind the CPU and RAM rows, on a real time axis: missing data shows as a gap; their lowest and highest values in the tooltip
 - Configurable CPU and memory alert thresholds (orange / red)
 - Stacks, images, volumes, networks and pending updates counters
 - Stacks list with status, Git badge, sync errors and available updates
 - Optional containers list with state, health, image and available updates, a search field (filters by name) and a sort by name, CPU or memory; each container's CPU over the last 24 hours drawn behind its row (with `show_history`)
-- Image update button on containers with an update available (Dockhand, Portainer): it asks for confirmation, then installs the update (`update.install`)
+- Image update button on containers with an update available (Dockhand, Portainer, Unraid): it asks for confirmation, then installs the update (`update.install`)
 - Start / stop and restart buttons for stacks and containers (with confirmation)
 - "Only items needing attention" mode: stopped, unhealthy or outdated first
 - Click any value to open its Home Assistant history (more-info dialog)
@@ -64,6 +66,7 @@ Entities are **discovered automatically**, you don't have to pick them one by on
 | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/logo.png" alt="" width="16"> [Dockhand](https://github.com/raetha/ha-dockhand) (Marketplace) | Everything: CPU, memory and containers gauges, Docker version, stacks with Git badge, sync errors and updates, images, volumes, networks, containers, start / stop and restart |
 | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/monitor_docker.png" alt="" width="16"> [Monitor Docker](https://github.com/ualex73/monitor_docker) (Marketplace, YAML) | CPU, memory and containers gauges, Docker version, OS and architecture, images, containers with start / stop and restart; no stacks, volumes, networks nor image updates. Details in [Monitor Docker](#monitor-docker) |
 | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/portainer.svg" alt="" height="16"> [Portainer](https://www.home-assistant.io/integrations/portainer/) (built in, 2025.10 and later) | Status, Docker version, OS and architecture, CPU, memory and containers gauges, images and updates, stacks and containers with start / stop and restart. Details in [Portainer](#portainer) |
+| <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/images/unraid.svg" alt="" width="20"> [Unraid Management Agent](https://github.com/tinkerologie/ha-unraid-management-agent) and [Unraid](https://github.com/tinkerologie/ha-unraid) (Marketplace) | CPU and memory of the server, containers gauge, Unraid version, image updates, containers with start / stop and restart; no stacks, images, volumes nor networks. Details in [Unraid](#unraid) |
 
 Several environments, instances and endpoints are supported, and the sources can be mixed: each one shows in the editor's environment list.
 
@@ -73,7 +76,8 @@ Home Assistant 2024.8 or later, and one of:
 
 - the [Dockhand integration](https://github.com/raetha/ha-dockhand) (available in the Marketplace), installed and configured;
 - the [Monitor Docker integration](https://github.com/ualex73/monitor_docker) (available in the Marketplace), configured in YAML — see [Monitor Docker](#monitor-docker) below;
-- the [Portainer integration](https://www.home-assistant.io/integrations/portainer/) (built into Home Assistant 2025.10 and later) — see [Portainer](#portainer) below.
+- the [Portainer integration](https://www.home-assistant.io/integrations/portainer/) (built into Home Assistant 2025.10 and later) — see [Portainer](#portainer) below;
+- the [Unraid Management Agent](https://github.com/tinkerologie/ha-unraid-management-agent) or [Unraid](https://github.com/tinkerologie/ha-unraid) integration (available in the Marketplace) — see [Unraid](#unraid) below.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -159,7 +163,7 @@ language: fr
 
 | Option | Card | Default | Description |
 |---|---|---|---|
-| `environment` | both | First environment | Environment to display. Dockhand: its name (as shown in Dockhand) or its Home Assistant device id (set by the visual editor). Monitor Docker: `monitor_docker.<prefix>` (`monitor_docker.docker` for `name: Docker`). Portainer: the endpoint name or its device id |
+| `environment` | both | First environment | Environment to display. Dockhand: its name (as shown in Dockhand) or its Home Assistant device id (set by the visual editor). Monitor Docker: `monitor_docker.<prefix>` (`monitor_docker.docker` for `name: Docker`). Portainer: the endpoint name or its device id. Unraid: the server's name or its device id |
 | `title` | both | Environment name | Card title |
 | `illustration` | both | `true` | Illustrated header: the Docker whale carrying its containers on the sea, over a quay strip. The containers show the host's state: all coloured with the whale spouting when every container runs, grey ones for stopped containers, a blinking red one when a container is unhealthy, the whale grey and asleep when the host is offline. The header icon always takes the state colour (green running, orange some stopped, red unhealthy or offline, grey unknown). `false`: the classic header |
 | `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
@@ -171,7 +175,7 @@ language: fr
 | `show_history` | both | `true` | CPU and RAM curves of the last 24 hours (0-100 % scale), from the recorder's 5-minute statistics, placed on a 24 h time axis with a gap where data is missing (shown once the statistics exist). Full card: behind the CPU and RAM gauges (needs `show_system`); mini card: behind the CPU and RAM rows. Not for Portainer, which has no host usage sensor |
 | `show_counts` | both | `true` | Stacks, images, volumes, networks and updates counters |
 | `show_stacks` | both | `true` | Stacks list |
-| `show_containers` | both | `false` (`true` for Monitor Docker) | Containers list |
+| `show_containers` | both | `false` (`true` for Monitor Docker and Unraid) | Containers list |
 | `show_controls` | both | `true` | Start / stop, restart and image update buttons (`false`: the update icon only opens the update entity) |
 | `show_skipped` | both | `false` | Also show the image updates skipped in Home Assistant, with a grey button: they are listed, counted and kept by `only_problems`, and can still be installed from the card. Dockhand's updates counter comes from its own sensor and does not depend on this option |
 | `only_problems` | both | `false` | Only list stacks and containers that are stopped, unhealthy, out of sync or have an update |
@@ -254,6 +258,31 @@ Portainer has no host usage sensor: enable the **Total CPU** sensor of the endpo
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/screenshots/card-portainer.png" alt="card with Portainer" width="348"> | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/screenshots/card-portainer-dark.png" alt="card with Portainer dark" width="348"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/screenshots/mini-card-portainer.png" alt="mini card with Portainer" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/screenshots/mini-card-portainer-dark.png" alt="mini card with Portainer dark" width="400"> |
+
+## Unraid
+
+The cards also show the containers of an Unraid server, from the [Unraid Management Agent](https://github.com/tinkerologie/ha-unraid-management-agent) or the [Unraid](https://github.com/tinkerologie/ha-unraid) integration, side by side with the other sources: pick the server in the editor's environment list, where it is labelled `<name> (Unraid Management Agent)` or `<name> (Unraid)`.
+
+```yaml
+type: custom:docker-card
+environment: tower
+expand_containers: true
+```
+
+| Card | Unraid |
+|---|---|
+| Header | Unraid version |
+| CPU and memory gauges | The server's CPU and RAM usage |
+| Containers gauge | Containers running / containers, counted on their switches |
+| Updates | Counted on the containers' image update entities (with Unraid Management Agent, turn on its container update checks) |
+| Containers list | State, image, image update, start / stop switch and restart button; sort by CPU or memory |
+
+Only the switch of a container is needed: its restart button, CPU and memory are disabled by default in both integrations, and a container without them is listed all the same. Enable them for the containers you care about. The containers can stay on the server's device or have one each (an option of Unraid Management Agent). Unraid has no stacks in Home Assistant, so the containers list is shown by default (`show_containers: false` hides it).
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/screenshots/card-unraid.png" alt="card with Unraid" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/screenshots/card-unraid-dark.png" alt="card with Unraid dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/screenshots/mini-card-unraid.png" alt="mini card with Unraid" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-docker-card/main/screenshots/mini-card-unraid-dark.png" alt="mini card with Unraid dark" width="400"> |
 
 ## Screenshots
 

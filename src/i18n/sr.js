@@ -41,7 +41,7 @@ export default {
   install_skipped: "Ажурирај (прескочено)",
   confirm_install: "Ажурирати слику за {name}?",
   all_ok: "Све је у реду",
-  no_env: "Није пронађено ниједно Docker окружење. Да ли је интеграција Dockhand, Monitor Docker или Portainer инсталирана?",
+  no_env: "Није пронађено ниједно Docker окружење. Да ли је интеграција Dockhand, Monitor Docker, Portainer или Unraid инсталирана?",
   unknown_env: "Окружење није пронађено",
   no_registry: "Ова картица захтева Home Assistant 2024.8 или новији.",
   state_running: "Покренуто",

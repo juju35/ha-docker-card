@@ -36,7 +36,7 @@ export default {
   install_skipped: "Aggiorna (ignorato)",
   confirm_install: "Aggiornare l'immagine di {name}?",
   all_ok: "Nulla da segnalare",
-  no_env: "Nessun ambiente Docker trovato. L'integrazione Dockhand, Monitor Docker o Portainer è installata?",
+  no_env: "Nessun ambiente Docker trovato. L'integrazione Dockhand, Monitor Docker, Portainer o Unraid è installata?",
   unknown_env: "Ambiente non trovato",
   no_registry: "Questa scheda richiede Home Assistant 2024.8 o successivo.",
   state_running: "In esecuzione",

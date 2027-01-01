@@ -37,7 +37,7 @@ export default {
   install_skipped: "Актуализирай (пропусната)",
   confirm_install: "Актуализиране на образа на {name}?",
   all_ok: "Всичко е наред",
-  no_env: "Не е намерена Docker среда. Инсталирана ли е интеграцията Dockhand, Monitor Docker или Portainer?",
+  no_env: "Не е намерена Docker среда. Инсталирана ли е интеграцията Dockhand, Monitor Docker, Portainer или Unraid?",
   unknown_env: "Средата не е намерена",
   no_registry: "Тази карта изисква Home Assistant 2024.8 или по-нова версия.",
   state_running: "Работи",

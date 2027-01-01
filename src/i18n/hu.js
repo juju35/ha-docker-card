@@ -32,7 +32,7 @@ export default {
   install_skipped: "Frissítés (kihagyott)",
   confirm_install: "{name} lemezképének frissítése?",
   all_ok: "Nincs jelentenivaló",
-  no_env: "Nem található Docker-környezet. Telepítve van a Dockhand, a Monitor Docker vagy a Portainer integráció?",
+  no_env: "Nem található Docker-környezet. Telepítve van a Dockhand, a Monitor Docker, a Portainer vagy az Unraid integráció?",
   unknown_env: "A környezet nem található",
   no_registry: "Ehhez a kártyához Home Assistant 2024.8 vagy újabb szükséges.",
   state_running: "Fut",

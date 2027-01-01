@@ -36,7 +36,7 @@ export default {
   install_skipped: "Opdater (sprunget over)",
   confirm_install: "Opdater imaget for {name}?",
   all_ok: "Intet at rapportere",
-  no_env: "Der blev ikke fundet noget Docker-miljø. Er Dockhand-, Monitor Docker- eller Portainer-integrationen installeret?",
+  no_env: "Der blev ikke fundet noget Docker-miljø. Er Dockhand-, Monitor Docker-, Portainer- eller Unraid-integrationen installeret?",
   unknown_env: "Miljøet blev ikke fundet",
   no_registry: "Dette kort kræver Home Assistant 2024.8 eller nyere.",
   state_running: "Kører",

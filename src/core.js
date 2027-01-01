@@ -4,6 +4,7 @@
  *
  * Lovelace cards for the Dockhand integration (https://github.com/raetha/ha-dockhand),
  * Monitor Docker (https://github.com/ualex73/monitor_docker) and Portainer (core integration).
+ * Unraid (https://github.com/tinkerologie/ha-unraid) and Unraid Management Agent are in unraid.js.
  * Dockhand and Portainer entities are resolved through the entity and device registries (platform, translation_key,
  * device model and hierarchy), so they work whatever the Home Assistant language or entity ids.
  * Monitor Docker entities are not registered: they are found by their entity id pattern.
@@ -16,6 +17,8 @@ export const SOURCES = {
   dockhand: { name: "Dockhand", site: DOCKHAND_SITE },
   monitor_docker: { name: "Monitor Docker", site: "https://github.com/ualex73/monitor_docker" },
   portainer: { name: "Portainer", site: "https://www.portainer.io" },
+  unraid: { name: "Unraid", site: "https://unraid.net" },
+  unraid_management_agent: { name: "Unraid Management Agent", site: "https://unraid.net" },
 };
 
 export const ICONS = {

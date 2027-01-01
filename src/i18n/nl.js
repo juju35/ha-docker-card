@@ -36,7 +36,7 @@ export default {
   install_skipped: "Bijwerken (overgeslagen)",
   confirm_install: "Image van {name} bijwerken?",
   all_ok: "Niets te melden",
-  no_env: "Geen Docker-omgeving gevonden. Is de Dockhand-, Monitor Docker- of Portainer-integratie geïnstalleerd?",
+  no_env: "Geen Docker-omgeving gevonden. Is de Dockhand-, Monitor Docker-, Portainer- of Unraid-integratie geïnstalleerd?",
   unknown_env: "Omgeving niet gevonden",
   no_registry: "Deze kaart vereist Home Assistant 2024.8 of nieuwer.",
   state_running: "Actief",

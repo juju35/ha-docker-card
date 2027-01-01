@@ -352,7 +352,7 @@ export class DockerCard extends DockerBase {
 
   _containerProblem(ct) {
     const e = ct.entities;
-    return stateClass(this._s(e.state)?.state) !== "ok" || this._pendingUpdate(this._s(e._update)) || this._health(e) === "unhealthy";
+    return stateClass(this._ctState(e)) !== "ok" || this._pendingUpdate(this._s(e._update)) || this._health(e) === "unhealthy";
   }
 
   _stacks(env) {
@@ -408,13 +408,13 @@ export class DockerCard extends DockerBase {
       const state = this._s(e.state);
       const upd = this._s(e._update);
       const hasUpd = this._pendingUpdate(upd);
-      const cls = stateClass(state?.state);
+      const cls = stateClass(this._ctState(e));
       const unhealthy = this._health(e) === "unhealthy";
       const problem = this._containerProblem(ct);
       // Dockhand and Monitor Docker "allinone": attributes of the state sensor; Monitor Docker: own sensors.
       const known = (s) => (s && s.state !== "unknown" && s.state !== "unavailable" ? s.state : null);
-      const status = state?.attributes?.status || known(this._s(e._status)) || (state ? this._stateLabel(state.state) : "");
-      const image = state?.attributes?.image || known(this._s(e._image));
+      const status = (this._isUnraid(env) ? this._stateLabel(this._ctState(e)) : state?.attributes?.status) || known(this._s(e._status)) || (state ? this._stateLabel(state.state) : "");
+      const image = state?.attributes?.image || state?.attributes?.container_image || known(this._s(e._image));
       const name = state?.attributes?.name || ct.name;
       // Sorted by CPU or memory: that value leads the detail line.
       const value = sort === "cpu" && usage.cpu !== null ? fmtPct(usage.cpu, this._loc()) : sort === "memory" && usage.mem !== null ? fmtBytes(usage.mem, this._loc()) : null;

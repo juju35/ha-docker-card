@@ -43,7 +43,7 @@ export default {
   install_skipped: "Atjaunināt (izlaists)",
   confirm_install: "Atjaunināt {name} attēlu?",
   all_ok: "Nav ko ziņot",
-  no_env: "Nav atrasta neviena Docker vide. Vai ir instalēta Dockhand, Monitor Docker vai Portainer integrācija?",
+  no_env: "Nav atrasta neviena Docker vide. Vai ir instalēta Dockhand, Monitor Docker, Portainer vai Unraid integrācija?",
   unknown_env: "Vide nav atrasta",
   no_registry: "Šai kartītei nepieciešams Home Assistant 2024.8 vai jaunāka versija.",
   state_running: "Darbojas",

@@ -2,6 +2,7 @@
 // Registry-based resolution
 // ---------------------------------------------------------------------------
 import { SOURCES } from "./core.js";
+import { resolveUnraid } from "./unraid.js";
 
 export const _cache = new WeakMap();
 export const _mdCache = new WeakMap();
@@ -16,12 +17,14 @@ export let _mdIds = null;
 export const resolve = (hass) => {
   const registry = resolveRegistry(hass);
   if (!registry || !hass.states) return registry;
+  // The Unraid servers come last: an environment shown by default stays the one it was.
+  const all = registry.unraid.length ? (registry.all ??= { envs: [...registry.envs, ...registry.unraid] }) : registry;
   const cached = _mdCache.get(hass.states);
   if (cached && cached.registry === registry && cached.entities === hass.entities) return cached.model;
   const md = monitorDockerEnvs(hass.states, hass.entities);
-  if (md.envs.length && md.registry !== registry) md.model = { envs: [...registry.envs, ...md.envs] };
+  if (md.envs.length && md.registry !== registry) md.model = { envs: [...registry.envs, ...md.envs, ...registry.unraid] };
   md.registry = registry;
-  const model = md.envs.length ? md.model : registry;
+  const model = md.envs.length ? md.model : all;
   _mdCache.set(hass.states, { registry, entities: hass.entities, model });
   return model;
 };
@@ -121,6 +124,7 @@ export const resolveRegistry = (hass) => {
     env.stacks.sort(byName);
     env.containers.sort(byName);
   }
+  model.unraid = resolveUnraid(hass);
   _cache.set(hass.entities, { devices: hass.devices, model });
   return model;
 };

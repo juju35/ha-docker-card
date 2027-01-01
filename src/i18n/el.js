@@ -37,7 +37,7 @@ export default {
   install_skipped: "Ενημέρωση (παραλείφθηκε)",
   confirm_install: "Ενημέρωση της εικόνας του {name};",
   all_ok: "Όλα εντάξει",
-  no_env: "Δεν βρέθηκε περιβάλλον Docker. Είναι εγκατεστημένη η ενσωμάτωση Dockhand, Monitor Docker ή Portainer;",
+  no_env: "Δεν βρέθηκε περιβάλλον Docker. Είναι εγκατεστημένη η ενσωμάτωση Dockhand, Monitor Docker, Portainer ή Unraid;",
   unknown_env: "Το περιβάλλον δεν βρέθηκε",
   no_registry: "Αυτή η κάρτα απαιτεί Home Assistant 2024.8 ή νεότερο.",
   state_running: "Σε λειτουργία",

@@ -47,7 +47,7 @@ export default {
   install_skipped: "Обновить (пропущено)",
   confirm_install: "Обновить образ {name}?",
   all_ok: "Всё в порядке",
-  no_env: "Среда Docker не найдена. Установлена ли интеграция Dockhand, Monitor Docker или Portainer?",
+  no_env: "Среда Docker не найдена. Установлена ли интеграция Dockhand, Monitor Docker, Portainer или Unraid?",
   unknown_env: "Среда не найдена",
   no_registry: "Для этой карточки требуется Home Assistant 2024.8 или новее.",
   state_running: "Запущен",

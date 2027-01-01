@@ -42,7 +42,7 @@ export default {
   install_skipped: "Aktualizovať (preskočená)",
   confirm_install: "Aktualizovať obraz {name}?",
   all_ok: "Všetko v poriadku",
-  no_env: "Nenašlo sa žiadne prostredie Docker. Je nainštalovaná integrácia Dockhand, Monitor Docker alebo Portainer?",
+  no_env: "Nenašlo sa žiadne prostredie Docker. Je nainštalovaná integrácia Dockhand, Monitor Docker, Portainer alebo Unraid?",
   unknown_env: "Prostredie sa nenašlo",
   no_registry: "Táto karta vyžaduje Home Assistant 2024.8 alebo novší.",
   state_running: "Beží",

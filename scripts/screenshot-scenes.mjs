@@ -2,12 +2,15 @@
 // Kept apart from the renderer so the tests can check them without a browser.
 import { states as monitorDocker } from "./mock-states-monitor-docker.mjs";
 import * as portainer from "./mock-states-portainer.mjs";
+import * as unraid from "./mock-states-unraid.mjs";
 
 // Monitor Docker scenes: its own states (scripts/mock-states-monitor-docker.mjs), environment pinned.
 const md = { states: monitorDocker };
 const mdEnv = { environment: "monitor_docker.docker" };
 // Portainer scenes: its own registries and states (scripts/mock-states-portainer.mjs).
 const pt = { states: portainer.states, entities: portainer.entities, devices: portainer.devices };
+// Unraid scenes (scripts/mock-states-unraid.mjs).
+const ur = { states: unraid.states, entities: unraid.entities, devices: unraid.devices };
 
 // Every capture is rendered in both themes: each light shot gets a `-dark` twin with the exact same setup,
 // so a light/dark pair only differs by its theme.
@@ -21,6 +24,8 @@ const lightShots = [
   { file: "mini-card-monitor-docker", type: "docker-mini-card", theme: "light", width: 380, config: mdEnv, ...md },
   { file: "card-portainer", type: "docker-card", theme: "light", width: 460, config: { show_containers: true, expand_stacks: true, expand_containers: true }, ...pt },
   { file: "mini-card-portainer", type: "docker-mini-card", theme: "light", width: 380, config: {}, ...pt },
+  { file: "card-unraid", type: "docker-card", theme: "light", width: 460, config: { expand_containers: true }, ...ur },
+  { file: "mini-card-unraid", type: "docker-mini-card", theme: "light", width: 380, config: {}, ...ur },
 ];
 const withDarkTwins = (light) => [...light, ...light.map((s) => ({ ...s, file: `${s.file}-dark`, theme: "dark" }))];
 export const shots = withDarkTwins(lightShots);

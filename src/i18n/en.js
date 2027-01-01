@@ -39,7 +39,7 @@ export default {
   install_skipped: "Update (skipped)",
   confirm_install: "Update {name} to the latest image?",
   all_ok: "Nothing to report",
-  no_env: "No Docker environment found. Is the Dockhand, Monitor Docker or Portainer integration installed?",
+  no_env: "No Docker environment found. Is the Dockhand, Monitor Docker, Portainer or Unraid integration installed?",
   unknown_env: "Environment not found",
   no_registry: "This card needs Home Assistant 2024.8 or later.",
   state_running: "Running",
